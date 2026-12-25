@@ -1,0 +1,47 @@
+name = "Modular Creatures"
+
+[[options]]
+id = "creature_sounds"
+label = "Creature Sounds"
+type = "cycle"
+options = [0, 25, 50, 75, 100]
+labels = ["Off", "25%", "50%", "75%", "100%"]
+default = 100
+description = "How loud creatures are: their voices and their steps"
+
+[[options]]
+id = "screen_shake"
+label = "Screen Shake"
+type = "checkbox"
+default = true
+description = "The screen shakes when a very heavy creature walks or lands nearby"
+
+[[options]]
+id = "warning_marks"
+label = "Marks For Warnings"
+type = "checkbox"
+default = true
+description = "Before a dangerous attack, the ground it will hit is marked"
+
+[[options]]
+id = "warning_captions"
+label = "Captions For Warnings"
+type = "checkbox"
+default = false
+description = "A line of text for each warning you would otherwise only hear"
+
+[[options]]
+id = "gore"
+label = "Pieces And Blood"
+type = "cycle"
+options = ["game", "less", "none"]
+labels = ["As in the game", "Less", "None"]
+default = "game"
+description = "What creatures leave behind when they are hit or blown apart. Soldiers bleed as usual"
+
+[[options]]
+id = "test_panel"
+label = "Test Panel"
+type = "checkbox"
+default = false
+description = "For people who make creatures: F8 opens a panel in a battle that calls creatures in, and a creature's files are read again when you save them"

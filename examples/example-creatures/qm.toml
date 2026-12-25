@@ -1,0 +1,29 @@
+#:schema https://gamiseus.github.io/schemas/qm.schema.json
+# creatures/ and plans/ need no entry here: Modular Creatures finds them.
+
+[manifest]
+version = "1.0.0"
+
+# Gives the sounds their names.
+[[module]]
+id = "example-creatures:sounds"
+source = "sounds.lua"
+name = "example_creatures/sounds"
+before = "main.lua"
+
+# Shows how to call in creatures from code. Creatures with a `spawn` don't need it.
+[[module]]
+id = "example-creatures:from_code"
+source = "from_code.lua"
+name = "example_creatures/from_code"
+before = "main.lua"
+
+[[pattern]]
+id = "example-creatures:load"
+target = "main.lua"
+pattern = 'require "includes/directives"'
+position = "after"
+payload = '''
+require "example_creatures/sounds"
+require "example_creatures/from_code"
+'''

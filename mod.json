@@ -1,0 +1,50 @@
+{
+  "$schema": "https://gamiseus.github.io/schemas/mod.schema.json",
+  "schema_version": 1,
+  "id": "modular-creatures",
+  "name": "Modular Creatures",
+  "version": "0.1.0",
+  "game_version": ">=1.0",
+  "authors": [
+    "Gamiseus"
+  ],
+  "description": "Animals and monsters for Mud and Blood, put together from painted body parts. Paint each part once, set up the poses, and write down how the creature lives and fights. On its own it changes nothing: other mods use it to add their creatures.",
+  "category": "Core",
+  "tags": [
+    "creatures",
+    "units",
+    "art",
+    "modding-tools"
+  ],
+  "load_priority": 25,
+  "min_qm": "3.3.0",
+  "qm_features": [
+    "short_patches",
+    "events",
+    "soldier_events",
+    "combat_events",
+    "damage_hook",
+    "ai_hook",
+    "ordnance",
+    "decals",
+    "particles",
+    "skills",
+    "camera",
+    "sound_lines",
+    "draw_layers",
+    "bodies",
+    "mod_files",
+    "era_weapons",
+    "object_buffs",
+    "obstacles",
+    "buffs",
+    "weapon_kinds",
+    "fire",
+    "weapon_poses",
+    "ai_orders",
+    "placed_objects",
+    "stack_hint",
+    "hud",
+    "ui"
+  ]
+}

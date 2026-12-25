@@ -1,0 +1,147 @@
+#:schema https://gamiseus.github.io/schemas/qm.schema.json
+# Modular Creatures: animals and monsters put together from painted parts.
+# rig/ holds the parts, the poses and the drawing, lua/ the creature in the game.
+
+[manifest]
+version = "0.1.0"
+
+[publish]
+repository = "Gamiseus/Modular-Creatures"
+asset = "Modular-Creatures.zip"      # a release also holds the workshop, a program for people who make creatures
+summary = "Animals and monsters put together from painted body parts. Other mods use it to bring their creatures; on its own it changes nothing."
+
+[[module]]
+id = "modular-creatures:rig_init"
+source = "rig/init.lua"
+name = "modular_creatures/rig/init"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:rig_kind"
+source = "rig/kind.lua"
+name = "modular_creatures/rig/kind"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:rig_pose"
+source = "rig/pose.lua"
+name = "modular_creatures/rig/pose"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:rig_play"
+source = "rig/play.lua"
+name = "modular_creatures/rig/play"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:rig_sheet"
+source = "rig/sheet.lua"
+name = "modular_creatures/rig/sheet"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:rig_draw"
+source = "rig/draw.lua"
+name = "modular_creatures/rig/draw"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:rig_shapes"
+source = "rig/shapes.lua"
+name = "modular_creatures/rig/shapes"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:rig_check"
+source = "rig/check.lua"
+name = "modular_creatures/rig/check"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_start"
+source = "lua/start.lua"
+name = "modular_creatures/lua/start"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_keys"
+source = "lua/keys.lua"
+name = "modular_creatures/lua/keys"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_field"
+source = "lua/field.lua"
+name = "modular_creatures/lua/field"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_body"
+source = "lua/body.lua"
+name = "modular_creatures/lua/body"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_brain"
+source = "lua/brain.lua"
+name = "modular_creatures/lua/brain"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_moves"
+source = "lua/moves.lua"
+name = "modular_creatures/lua/moves"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_links"
+source = "lua/links.lua"
+name = "modular_creatures/lua/links"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_hosts"
+source = "lua/hosts.lua"
+name = "modular_creatures/lua/hosts"
+before = "main.lua"
+
+[[module]]
+id = "modular-creatures:lua_trial"
+source = "lua/trial.lua"
+name = "modular_creatures/lua/trial"
+before = "main.lua"
+
+# The table Creatures, ready before any other mod's code asks for it.
+[[pattern]]
+id = "modular-creatures:start"
+target = "main.lua"
+pattern = 'require "includes/directives"'
+position = "after"
+stack = "first"
+payload = 'require "modular_creatures/lua/start"'
+
+# In Classic a German soldier at the left edge has broken through: that costs the player a point, and he is sent to the far end. The game
+# spares its zombies, who hunt men and don't run for the line. Creatures are spared like them, but for those that say `crosses`,
+# and so is whoever rides one or is in its grip: he goes where it goes.
+[[pattern]]
+id = "modular-creatures:hunters_do_not_break_through"
+target = "includes/urb_engine.lua"
+pattern = 'if(soldier.tag == "jager" or soldier.tag == "zombie") then'
+position = "at"
+payload = 'if(soldier.tag == "jager" or soldier.tag == "zombie" or soldier.creatureLinks or soldier.creature and Creatures.hunts(soldier)) then'
+
+# Starts before the game reads its saves and again once everything is loaded.
+[[copy]]
+id = "modular-creatures:boot"
+target = "main.lua"
+position = "append"
+payload = '''
+
+if CREATURES_BOOT and not CREATURES_BOOT.on then
+  CREATURES_BOOT.on = true
+  local load, up = love.load, love.mousereleased
+  function love.load(...) CREATURES_BOOT.start() local r = load(...) CREATURES_BOOT.finish() return r end
+  function love.mousereleased(...) if not CREATURES_BOOT.click(...) then return up(...) end end
+end
+'''

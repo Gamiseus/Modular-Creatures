@@ -1,0 +1,13 @@
+{
+  "$schema": "https://gamiseus.github.io/schemas/mod.schema.json",
+  "schema_version": 1,
+  "id": "example-creatures",
+  "name": "Example Creatures",
+  "version": "1.0.0",
+  "game_version": ">=1.0",
+  "authors": ["Gamiseus"],
+  "description": "Twelve creatures for Modular Creatures, to read and to copy. On its own this mod changes nothing in a battle.",
+  "min_qm": "3.3.0",
+  "qm_features": ["short_patches", "mod_files", "sound_lines", "events"],
+  "relationships": { "requires": { "modular-creatures": "*" } }
+}

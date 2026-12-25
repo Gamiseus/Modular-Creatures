@@ -1,0 +1,19 @@
+# The workshop as a plugin of QM Engine: a mod's creatures and plans, their bodies, poses, paintings and rules.
+editor_api = 1
+name = "Creature workshop"
+main = "workshop/plugin.lua"
+about = "Creatures for Modular Creatures: bodies put together from parts, their poses, paintings and rules."
+
+[[kinds]]
+id = "creature"
+name = "Creatures"
+files = "creatures/*/creature.lua"
+new = true
+about = "An animal or a monster. It takes its body and its poses from a plan, and changes what it likes of them."
+
+[[kinds]]
+id = "plan"
+name = "Creature plans"
+files = "plans/*/plan.lua"
+new = true
+about = "A body with its poses. Many creatures can share it."
