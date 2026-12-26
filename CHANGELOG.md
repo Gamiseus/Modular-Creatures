@@ -4,7 +4,7 @@ Versions are `Major.Minor.Patch`.
 
 ## 0.1.0
 
-The first version. It needs Mud and Blood 1.0 and QuarterMaster 3.3.0 or later.
+The first version. It needs Mud and Blood 1.0 and QuarterMaster 4.0.0 or later.
 
 - Creatures made of painted parts and poses, in folders of your own mod. Nothing has to be registered, and you need no code for it.
 - Nine plans, each with a body and all its poses: runner, beast, upright, vermin, crawler, serpent, flyer, floater, rooted. A creature changes parts and poses and keeps the rest.

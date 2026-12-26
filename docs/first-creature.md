@@ -4,7 +4,7 @@ In this guide you make a fen hound, a lean animal with a long tail that leaps at
 
 ## What you need
 
-- Mud and Blood 1.0 with [QuarterMaster](https://github.com/Gamiseus/QuarterMaster) 3.3.0 or later.
+- Mud and Blood 1.0 with [QuarterMaster](https://github.com/Gamiseus/QuarterMaster) 4.0.0 or later.
 - Modular Creatures, installed in the launcher under **Mods > Browse** and ticked in your profile.
 - The workshop, the editor in which you build the hound. Download `Modular-Creatures-Workshop.zip` from the [latest release](https://github.com/Gamiseus/Modular-Creatures/releases/latest) and unpack it anywhere. You don't have to install it.
 

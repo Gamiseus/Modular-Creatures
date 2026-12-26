@@ -6,7 +6,7 @@ A Mud and Blood mod for [QuarterMaster](https://github.com/Gamiseus/QuarterMaste
 
 ## If you play
 
-This mod adds nothing to your battles by itself. Other mods use it to bring their creatures, and QuarterMaster fetches it along with them. It needs Mud and Blood 1.0 and QuarterMaster 3.3.0 or later.
+This mod adds nothing to your battles by itself. Other mods use it to bring their creatures, and QuarterMaster fetches it along with them. It needs Mud and Blood 1.0 and QuarterMaster 4.0.0 or later.
 
 Its options change how creatures look and sound, whichever mod they come from:
 
