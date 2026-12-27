@@ -795,17 +795,17 @@ return function(A, View)
   function P.draw()
     local w, h = lg.getDimensions()
     local side = A.doc and A.mode == "rules" and RULES or RIGHT
-    local vx, vy, vw, vh = LEFT, TOP, w - LEFT - side, h - TOP - STATUS - BOTTOM
+    local vx, vy, vw, vh = LEFT, TOP, w - LEFT - side, h - TOP - STATUS - (A.doc and BOTTOM or 0)
     View.draw(vx, vy, vw, vh)
     if A.doc then tools(vx, vy, vw, vh)
     else
       local mine = A.pack and A.pack ~= Files.packs[1]
-      UI.text(mine and (#A.list == 0 and A.pack.name .. " is empty." or "Nothing in " .. A.pack.name .. " can be shown yet.") or "Drop the folder of a pack on this window.", vx, vy + vh / 2 - 54, vw, nil, "center", UI.big)
+      UI.text(mine and (#A.list == 0 and A.pack.name .. " has no creatures yet." or "Nothing in " .. A.pack.name .. " can be shown yet.") or "Drop the folder of a pack on this window.", vx, vy + vh / 2 - 54, vw, nil, "center", UI.big)
       UI.text(mine and (#A.list == 0 and "Make its first creature, or a plan of your own." or "The line at the bottom says why. It is tried again as soon as you mend it.") or "It is a mod with creatures/ or plans/ in it. Or make a new one.", vx, vy + vh / 2 - 26, vw, { 0.86, 0.87, 0.80 }, "center")
       UI.row(vx + vw / 2 - 150, vy + vh / 2 + 4, 300, mine and { { "New creature", { on = true, click = function() A.new_form("creature") end } }, { "New plan", { click = function() A.new_form("plan") end } } }
         or { { "New pack", { on = true, click = function() A.new_form("pack") end } } })
     end
-    bottom(LEFT, h - STATUS - BOTTOM, vw)
+    if A.doc then bottom(LEFT, h - STATUS - BOTTOM, vw) end
     if not lg.inside then
       left(h)
       right(w - side, h)
